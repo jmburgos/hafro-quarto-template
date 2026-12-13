@@ -354,7 +354,10 @@ A pale box with a title.
 ![Survey stations in 2026.](img/map.png){fig-alt="Map of Iceland with 600 survey stations."}
 ```
 
+- Images and figures are centred on the slide, with their captions. In a column they are centred within the column.
+- To place a single image on the left or right instead, use `fig-align`: `![](img/map.png){fig-align="left"}`.
 - Add `.r-stretch` to make an image fill the rest of the slide: `![](img/map.png){.r-stretch}`.
+- When a slide has only one image, Quarto stretches it to fill the space left on the slide, and a `width` you set is ignored. To keep your own size, add `{.nostretch}` to the image, or set `auto-stretch: false` under `format: hafro-revealjs:` for the whole talk.
 - Always write alt text with `fig-alt`, especially for decks that will be shared or published.
 
 ### Incremental points and fragments
@@ -512,10 +515,20 @@ From the institute's logo page and the brand guide (Hype, 2016):
 
 ### Colours, fonts and spacing
 
-Edit `_extensions/hafro/hafro.scss`. The `scss:defaults` section at the top holds all colours and sizes. For example, to make body text larger:
+Edit `_extensions/hafro/hafro.scss`. The `scss:defaults` section at the top holds all colours and sizes.
+
+All text sizes (body, headings, code, tables, captions) are fractions of one base size, so a single line scales everything. The default is 35px on the 1600 × 900 canvas. For example, to make all text about 15% larger:
 
 ```scss
-$presentation-font-size-root: 48px;
+$presentation-font-size-root: 40px;
+```
+
+To change the size for one talk only, without editing the template, add this under `format: hafro-revealjs:` in the talk's front matter:
+
+```yaml
+    include-in-header:
+      text: |
+        <style>:root { --r-main-font-size: 40px; }</style>
 ```
 
 ### Per-talk tweaks without touching the template

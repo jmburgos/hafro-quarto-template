@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 (2026-12-13)
+
+- Text is 20% smaller: `$presentation-font-size-root` is now 35px (was 44px).
+  All other sizes scale from it.
+- Images and figures are centred on the slide, with their captions. Images in
+  a column are centred within the column; images inside a line of text are
+  unchanged.
+
 ## 1.0.1 (2026-12-13)
 
 - Fix: the demo deck could not find `hafro.R` in talks created with

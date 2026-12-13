@@ -35,7 +35,7 @@ $hafro-sand:     #e3a43c;                      // warm highlight, use sparingly
 $hafro-font-display: "Gineso Condensed", "Barlow Condensed", "Hafro Greek", "Arial Narrow", sans-serif;
 $font-family-sans-serif: "Barlow", "Hafro Greek", "Helvetica Neue", Arial, sans-serif;
 $font-family-monospace: "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
-$presentation-font-size-root: 44px;      // canvas is 1600 x 900
+$presentation-font-size-root: 35px;      // canvas is 1600 x 900; all sizes scale from this
 $presentation-line-height: 1.35;
 $presentation-font-smaller: 0.75;
 $presentation-heading-font: $hafro-font-display;
@@ -703,3 +703,33 @@ $callout-border-width: 6px;
 .reveal .fragment.semi-fade-out.visible:not(.current-fragment) {
   opacity: 0.35;
 }
+
+// ---- Centre images and figures ---------------------------------------------
+// Slide text is left-aligned, so images standing on their own (with or
+// without a caption) are centred here. Images inside a line of text are not
+// affected; images in a column are centred within the column.
+
+.reveal .slides p:has(> img:only-child),
+.reveal .slides .quarto-figure:not(.quarto-figure-left):not(.quarto-figure-right),
+.reveal .slides figure,
+.reveal .slides figcaption,
+.reveal .slides .figure-caption,
+.reveal .slides p.caption {
+  text-align: center;
+}
+
+.reveal .slides img.r-stretch {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// fig-align="left" or "right" on a single image still wins
+.reveal .slides img.r-stretch.quarto-figure-left { margin-left: 0; }
+.reveal .slides img.r-stretch.quarto-figure-right { margin-right: 0; }
+.reveal .slides img.quarto-figure-left + p.caption,
+.reveal .slides .quarto-figure-left figcaption,
+.reveal .slides .quarto-figure-left .figure-caption { text-align: left; }
+.reveal .slides img.quarto-figure-right + p.caption,
+.reveal .slides .quarto-figure-right figcaption,
+.reveal .slides .quarto-figure-right .figure-caption { text-align: right; }
