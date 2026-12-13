@@ -1,0 +1,32 @@
+<section id="$idprefix$title-slide" class="quarto-title-block hafro-title $if(hafro-title-class)$$hafro-title-class$$endif$"$for(title-slide-attributes/pairs)$ $it.key$="$it.value$"$endfor$>
+  <div class="hafro-title-wrap">
+$if(event)$
+    <span class="kicker">$event$</span>
+$endif$
+    <h1 class="title">$title$</h1>
+$if(subtitle)$
+    <p class="subtitle">$subtitle$</p>
+$endif$
+    <div class="hafro-byline">
+$for(author)$
+      <p class="author">$author$</p>
+$endfor$
+$for(institute)$
+      <p class="institute">$institute$</p>
+$endfor$
+$if(date)$
+      <p class="date">$date$</p>
+$endif$
+    </div>
+  </div>
+  <div class="hafro-brand">
+$if(hafro-wordmark)$
+    <img class="hafro-wordmark" src="$hafro-wordmark$" alt="$if(hafro-name-main)$$hafro-name-main$$else$Hafrannsóknastofnun / Marine and Freshwater Research Institute$endif$">
+$else$
+$if(hafro-mark)$
+    <img class="hafro-mark" src="$hafro-mark$" alt="">
+$endif$
+    <div class="hafro-name"><strong>$hafro-name-main$</strong><span>$hafro-name-sub$</span></div>
+$endif$
+  </div>
+</section>

@@ -1,0 +1,26 @@
+# Rendered output (but keep the template's own HTML partials)
+*.html
+!_extensions/**/*.html
+*.pdf
+*_files/
+/.quarto/
+/_site/
+/_freeze/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Editors and OS
+.DS_Store
+*~
+\#*\#
+.\#*
+
+# Local only
+_old_template/
+
+# Files saved by the Claude desktop app
+Claude outputs/

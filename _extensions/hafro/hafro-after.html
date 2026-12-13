@@ -1,0 +1,8 @@
+<script>
+/* Hafró template: sections with a background image are given role="img" when
+   resources are embedded, which hides their text from screen readers. Undo it. */
+document.querySelectorAll('.reveal .slides section[role="img"]').forEach(function (s) {
+  s.removeAttribute('role');
+  s.removeAttribute('aria-label');
+});
+</script>

@@ -1,0 +1,159 @@
+---
+title: "Title of the talk goes here"
+subtitle: "A subtitle that explains the question in one line"
+author: "Julian M. Burgos"
+institute: "Marine and Freshwater Research Institute"
+event: "Málstofa Hafrannsóknastofnunar"
+date: today
+date-format: "D MMMM YYYY"
+lang: en
+format:
+  hafro-revealjs:
+    footer: "Hafrannsóknastofnun"
+bibliography: references.bib
+# bibliography: /full/path/to/your/references.bib   # your own library
+# csl: /full/path/to/a-style.csl                     # optional citation style
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("_extensions/hafro/hafro.R")   # theme_hafro() and colour scales
+if (requireNamespace("ragg", quietly = TRUE)) {
+  knitr::opts_chunk$set(dev = "ragg_png")   # sharper text, uses system fonts
+}
+```
+
+# Introduction {kicker="Part 1"}
+
+The question, and why it matters
+
+## Background {kicker="Context"}
+
+- Bullet points use the brand blue as markers
+- Keep to three or four points per slide
+  - Second-level points are smaller
+- Inline code looks like `sf::st_read()`
+- Emphasis is **bold** or [highlighted]{.highlight}
+
+::: {.notes}
+Speaker notes go here. Press S during the talk to open the speaker view.
+:::
+
+## Two columns with a panel
+
+:::: {.columns .v-center}
+::: {.column width="55%"}
+Text on the left, a pale panel on the right.
+
+- Columns get a comfortable gutter
+- `.v-center` aligns them vertically
+:::
+
+::: {.column width="45%"}
+::: {.panel}
+### Key result
+Use `.panel` for a highlighted box, or `.panel .accent` for a solid blue one.
+:::
+:::
+::::
+
+## {.statement}
+
+[73%]{.big-number}
+
+A statement slide holds one number or one sentence. Use it for the result you want people to remember.
+
+## A figure from R
+
+```{r}
+#| label: fig-example
+#| fig-cap: "Illustrative example with simulated data. theme_hafro() and scale_colour_hafro_d() match the slides."
+#| fig-alt: "Line chart of three simulated survey indices from 1996 to 2025."
+set.seed(1)
+yrs <- 1996:2025
+d <- data.frame(
+  year = rep(yrs, 3),
+  area = rep(c("North", "East", "South"), each = length(yrs)),
+  index = c(cumsum(rnorm(30, 0.5, 2)) + 40,
+            cumsum(rnorm(30, 0, 2)) + 30,
+            cumsum(rnorm(30, -0.3, 2)) + 35)
+)
+ggplot(d, aes(year, index, colour = area)) +
+  geom_line(linewidth = 1) +
+  scale_colour_hafro_d() +
+  labs(x = NULL, y = "Survey index (simulated)", colour = NULL) +
+  theme_hafro()
+```
+
+## Code {kicker="Methods"}
+
+```{r}
+#| echo: true
+#| eval: false
+library(sf)
+library(tidyverse)
+
+stations <- read_csv("data/stations.csv") |>
+  st_as_sf(coords = c("lon", "lat"), crs = 4326) |>
+  st_transform(3057)   # ISN93 / Lambert 1993
+```
+
+Code blocks have a pale background, a blue rule and a copy button.
+
+## A table
+
+| Species        | Survey | Trend  | Advice (t) |
+|----------------|--------|--------|-----------:|
+| Cod            | SMB    | Stable |    120 000 |
+| Haddock        | SMB    | Up     |     45 000 |
+| Golden redfish | SMH    | Down   |     30 000 |
+
+: Illustrative values only. {.muted}
+
+## Callouts
+
+::: {.callout-note}
+## Note
+Callouts take the brand colours.
+:::
+
+::: {.callout-tip}
+## Tip
+Press **F** for full screen and **O** for the slide overview.
+:::
+
+## Dark slide for contrast {.inverse}
+
+- `{.inverse}` gives a deep-blue slide with white text
+- Good for maps, satellite images and video
+- Use `theme_hafro_dark()` for figures on these slides
+
+## Calm sea {.photo background-gradient="linear-gradient(180deg, #e3e8ee 0%, #b9c7d3 45%, #6f879c 70%, #3d566c 100%)"}
+
+[Use `{.photo background-image="img/my_photo.jpg"}` for full-bleed photographs.]{.credit}
+
+## Incremental points
+
+::: {.incremental}
+- Points can appear one at a time
+- Earlier ones stay visible
+- Use sparingly
+:::
+
+# Summary
+
+## Take-home messages
+
+1. One message per slide
+2. Big figures, few words
+3. Cite your sources [@halpern2008; @wickham2016]
+
+## References
+
+::: {#refs}
+:::

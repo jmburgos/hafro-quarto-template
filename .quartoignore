@@ -1,0 +1,10 @@
+README.Rmd
+README.md
+CHANGELOG.md
+LICENSE
+images/
+.github/
+.gitignore
+.DS_Store
+_old_template/
+Claude outputs/

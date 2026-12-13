@@ -1,0 +1,705 @@
+/*-- scss:defaults --*/
+
+// ---------------------------------------------------------------------------
+// Hafró (MFRI) presentation theme for Quarto reveal.js
+// Official colours (hafogvatn.is/is/midlun/merki):
+//   blue  Pantone 7690 C  #0076a9
+//   grey  Pantone 431 C   #5c6670
+// Everything else is derived from those two.
+// ---------------------------------------------------------------------------
+
+// Brand palette. The brand guide (Hype, 2016) defines 100/80/60/40/20/10/5 %
+// tints of both official colours; they are reproduced here.
+$hafro-blue:     #0076a9;                      // official blue, 100 %
+$hafro-blue-80:  mix($hafro-blue, #fff, 80%);
+$hafro-blue-60:  mix($hafro-blue, #fff, 60%);
+$hafro-blue-40:  mix($hafro-blue, #fff, 40%);
+$hafro-blue-20:  mix($hafro-blue, #fff, 20%);
+$hafro-blue-10:  mix($hafro-blue, #fff, 10%);
+$hafro-blue-5:   mix($hafro-blue, #fff, 5%);
+$hafro-grey:     #5c6670;                      // official grey, 100 %
+$hafro-grey-60:  mix($hafro-grey, #fff, 60%);
+$hafro-grey-20:  mix($hafro-grey, #fff, 20%);
+$hafro-grey-10:  mix($hafro-grey, #fff, 10%);
+$hafro-deep:     mix($hafro-blue, #000, 50%);  // dark shade: inverse slides
+$hafro-ink:      #1e2a33;                      // body text, high contrast
+$hafro-sky:      #7fc4e3;                      // light accent on dark backgrounds
+$hafro-mist:     $hafro-blue-5;                // panels, code blocks
+$hafro-line:     $hafro-grey-20;               // hairlines, table rules
+$hafro-sand:     #e3a43c;                      // warm highlight, use sparingly
+
+// Typography
+// Brand typeface is Gineso (Latinotype, commercial). Barlow / Barlow
+// Condensed are the closest free match and are embedded in hafro-fonts.css.
+// If Gineso is installed on the presenting computer it is used first.
+$hafro-font-display: "Gineso Condensed", "Barlow Condensed", "Hafro Greek", "Arial Narrow", sans-serif;
+$font-family-sans-serif: "Barlow", "Hafro Greek", "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+$presentation-font-size-root: 44px;      // canvas is 1600 x 900
+$presentation-line-height: 1.35;
+$presentation-font-smaller: 0.75;
+$presentation-heading-font: $hafro-font-display;
+$presentation-heading-font-weight: 600;
+$presentation-heading-color: $hafro-blue;
+$presentation-heading-letter-spacing: 0;
+$presentation-heading-line-height: 1.1;
+$presentation-heading-text-transform: none;
+$presentation-h1-font-size: 2.3em;
+$presentation-h2-font-size: 1.6em;
+$presentation-h3-font-size: 1.1em;
+$presentation-h4-font-size: 0.95em;
+$presentation-title-slide-text-align: left;
+$presentation-block-margin: 16px;
+
+// Colours
+$body-bg: #ffffff;
+$body-color: $hafro-ink;
+$text-muted: $hafro-grey;
+$primary: $hafro-blue;
+$link-color: $hafro-blue;
+$link-color-hover: $hafro-deep;
+$selection-bg: $hafro-sky;
+$selection-color: $hafro-ink;
+$presentation-list-bullet-color: $hafro-blue;
+$border-color: $hafro-line;
+
+// Text colours Quarto uses automatically on dark slide backgrounds
+$light-bg-text-color: $hafro-ink;
+$light-bg-link-color: $hafro-blue;
+$light-bg-code-color: $hafro-deep;
+$dark-bg-text-color: #ffffff;
+$dark-bg-link-color: $hafro-sky;
+$dark-bg-code-color: $hafro-sky;
+
+// Code
+$code-color: $hafro-deep;
+$code-bg: $hafro-mist;
+$code-block-bg: $hafro-mist;
+$code-block-border-color: transparent;
+$code-block-font-size: 0.5em;
+$code-inline-font-size: 0.85em;
+$code-block-height: 600px;
+
+// Tables and callouts
+$table-border-color: $hafro-line;
+$callout-color-note: $hafro-blue;
+$callout-color-tip: #2e8b57;
+$callout-color-important: $hafro-deep;
+$callout-color-caution: $hafro-sand;
+$callout-color-warning: #c0392b;
+$callout-border-width: 6px;
+
+
+/*-- scss:rules --*/
+
+// ---- Global ---------------------------------------------------------------
+
+.reveal {
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+// Leave room for the running header and page number at the top
+.reveal .slides section.slide.level2 {
+  padding-top: 1.5em;
+}
+
+// Full-height layouts include that padding in their height
+.reveal .slides section.photo,
+.reveal .slides section.statement,
+.reveal .slides section.hafro-section,
+.reveal .slides section.hafro-title {
+  box-sizing: border-box;
+}
+
+// Numbers in tables and running text line up
+.reveal table,
+.reveal .big-number {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+// ---- Headings ---------------------------------------------------------------
+
+.reveal h2 {
+  margin-bottom: 0.7em;
+}
+
+.reveal h2 .kicker {
+  font-size: 0.32em;
+  margin-bottom: 0.5em;
+}
+
+.reveal h1 .kicker {
+  font-size: 0.24em;
+  margin-bottom: 0.9em;
+}
+
+// Short accent bar under ordinary slide titles
+.reveal .slides section:not(.hafro-section):not(.statement):not(.photo):not(.hafro-title) > h2::after {
+  content: "";
+  display: block;
+  width: 2.2em;
+  height: 6px;
+  margin-top: 0.3em;
+  border-radius: 3px;
+  background: $hafro-blue;
+}
+
+.reveal .slides section.inverse > h2::after {
+  background: $hafro-sky !important;
+}
+
+.reveal h3 {
+  color: $hafro-deep;
+}
+
+.reveal strong {
+  font-weight: 700;
+}
+
+// Small uppercase label above a title or block: [Label]{.kicker}
+.reveal .kicker {
+  display: block;
+  font-family: $font-family-sans-serif;
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $hafro-grey;
+  margin-bottom: 0.4em;
+}
+
+// ---- Lists ------------------------------------------------------------------
+
+.reveal ul {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 1.1em;
+}
+
+.reveal ul > li {
+  position: relative;
+  margin-bottom: 0.35em;
+}
+
+.reveal ul > li::before {
+  content: "";
+  position: absolute;
+  left: -0.95em;
+  top: 0.55em;
+  width: 0.38em;
+  height: 0.38em;
+  border-radius: 50%;
+  background: $hafro-blue;
+}
+
+.reveal ul ul > li::before {
+  top: 0.68em;
+  width: 0.5em;
+  height: 3px;
+  border-radius: 2px;
+  background: $hafro-blue-60;
+}
+
+.reveal ul ul {
+  font-size: 0.85em;
+  margin-top: 0.3em;
+}
+
+.reveal ol > li::marker {
+  color: $hafro-blue;
+  font-weight: 700;
+}
+
+// Task lists and tabsets keep their own markers
+.reveal ul.task-list > li::before,
+.reveal .panel-tabset ul > li::before,
+.reveal ul.panel-tabset-tabby > li::before {
+  display: none;
+}
+
+// ---- Chrome: logo, running header, slide number --------------------------
+// Mirrors the brand guide: small letter-spaced uppercase label top left,
+// page number top right, emblem bottom right.
+
+.reveal .slide-logo {
+  max-height: 1.35em !important;
+  height: 1.35em !important;
+  right: 1.2em !important;
+  bottom: 0.9em !important;
+  left: auto !important;
+}
+
+.reveal .footer {
+  top: 1.15em !important;
+  bottom: auto !important;
+  left: 1.6em !important;
+  right: auto !important;
+  width: auto !important;
+  text-align: left !important;
+  color: $hafro-grey;
+  font-family: $font-family-sans-serif;
+  font-size: 0.34em !important;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.reveal .footer p { margin: 0; }
+
+.reveal .slide-number,
+.reveal.has-logo .slide-number {
+  top: 1.15em !important;
+  bottom: auto !important;
+  right: 1.6em !important;
+  color: $hafro-grey !important;
+  background: transparent !important;
+  font-family: $font-family-sans-serif;
+  font-size: 0.34em !important;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+}
+
+.reveal .slide-number a { color: inherit !important; }
+
+.reveal .progress {
+  height: 4px;
+  color: $hafro-blue;
+}
+
+// On dark backgrounds (title, section, inverse, photo slides): hide the
+// corner logo and footer, and lighten the slide number
+.reveal.has-dark-background .slide-logo,
+.reveal.has-dark-background .footer {
+  opacity: 0 !important;
+  transition: opacity 0.3s;
+}
+
+// Title slide: no running header or corner logo, whatever its colour
+.hafro-on-title .reveal .slide-logo,
+.hafro-on-title .reveal .footer {
+  opacity: 0 !important;
+}
+
+.reveal.has-dark-background .slide-number {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.reveal.has-dark-background .progress {
+  color: $hafro-sky;
+}
+
+// ---- Title slide ----------------------------------------------------------
+
+.reveal .slides section.hafro-title {
+  text-align: left;
+  height: 100%;
+}
+
+.reveal .slides section.hafro-title .hafro-title-wrap {
+  position: absolute;
+  left: 0;
+  right: 30%;
+  top: 22%;
+}
+
+.reveal .slides section.hafro-title .kicker {
+  color: $hafro-sky;
+  font-size: 0.48em;
+  margin-bottom: 1.2em;
+}
+
+.reveal .slides section.hafro-title h1.title {
+  color: #ffffff;
+  font-size: 2.1em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+  margin: 0 0 0.35em 0;
+  text-align: left;
+}
+
+.reveal .slides section.hafro-title .subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95em;
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 0 0 1.6em 0;
+}
+
+.reveal .slides section.hafro-title .hafro-byline {
+  border-left: 5px solid $hafro-sky;
+  padding-left: 0.7em;
+  font-size: 0.62em;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.reveal .slides section.hafro-title .hafro-byline p {
+  margin: 0;
+}
+
+.reveal .slides section.hafro-title .author {
+  font-weight: 650;
+  color: #ffffff;
+}
+
+.reveal .slides section.hafro-title .institute,
+.reveal .slides section.hafro-title .date,
+.reveal .slides section.hafro-title .event {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.reveal .slides section.hafro-title .hafro-brand {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0;
+}
+
+.reveal .slides section.hafro-title .hafro-brand img.hafro-wordmark {
+  height: 2.2em;
+  margin: 0;
+}
+
+.reveal .slides section.hafro-title .hafro-brand img.hafro-mark {
+  height: 1.6em;
+  margin: 0;
+}
+
+.reveal .slides section.hafro-title .hafro-brand .hafro-name {
+  font-size: 0.42em;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.reveal .slides section.hafro-title .hafro-brand .hafro-name strong {
+  display: block;
+  font-size: 1.15em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.reveal .slides section.hafro-title .hafro-brand .hafro-name span {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+// Light title slide variant (hafro-title: light)
+.reveal .slides section.hafro-title.hafro-title-light h1.title { color: $hafro-blue; }
+.reveal .slides section.hafro-title.hafro-title-light .subtitle { color: $hafro-grey; }
+.reveal .slides section.hafro-title.hafro-title-light .kicker { color: $hafro-grey; }
+.reveal .slides section.hafro-title.hafro-title-light .hafro-byline { border-left-color: $hafro-blue; color: $hafro-ink; }
+.reveal .slides section.hafro-title.hafro-title-light .author { color: $hafro-ink; }
+.reveal .slides section.hafro-title.hafro-title-light .institute,
+.reveal .slides section.hafro-title.hafro-title-light .date,
+.reveal .slides section.hafro-title.hafro-title-light .event { color: $hafro-grey; }
+.reveal .slides section.hafro-title.hafro-title-light .hafro-brand .hafro-name { color: $hafro-blue; }
+.reveal .slides section.hafro-title.hafro-title-light .hafro-brand .hafro-name span { color: $hafro-grey; }
+
+// Kickers on dark backgrounds
+.reveal .slides section.hafro-section .kicker,
+.reveal .slides section.inverse .kicker,
+.reveal .slides section.has-dark-background .kicker {
+  color: $hafro-sky;
+}
+
+// ---- Section slides (level-1 headings) ------------------------------------
+
+.reveal .slides section.hafro-section {
+  height: 100%;
+}
+
+.reveal .slides section.hafro-section > h1 {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  left: 0;
+  right: 35%;
+  color: #ffffff;
+  font-size: 2.2em;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  margin: 0;
+}
+
+.reveal .slides section.hafro-section > p {
+  position: absolute;
+  top: 60%;
+  left: 0;
+  right: 35%;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9em;
+}
+
+// ---- Inverse slides: ## Title {.inverse} ----------------------------------
+
+.reveal .slides section.inverse h2,
+.reveal .slides section.inverse h3 {
+  color: #ffffff;
+}
+
+.reveal .slides section.inverse ul > li::before {
+  background: $hafro-sky;
+}
+
+.reveal .slides section.inverse .kicker {
+  color: $hafro-sky;
+}
+
+.reveal .slides section.has-dark-background p code,
+.reveal .slides section.has-dark-background li code {
+  background: rgba(255, 255, 255, 0.12);
+  color: $hafro-sky;
+}
+
+// ---- Statement slides: ## {.statement} ------------------------------------
+
+.reveal .slides section.statement {
+  height: 100%;
+}
+
+.reveal .slides section.statement > * {
+  max-width: 78%;
+}
+
+.reveal .slides section.statement {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal .slides section.statement p {
+  font-family: $hafro-font-display;
+  font-size: 1.6em;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: $hafro-ink;
+}
+
+.reveal .slides section.statement h2 {
+  font-size: 0.55em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $hafro-grey;
+  margin-bottom: 1em;
+}
+
+.reveal .slides section.statement.inverse p { color: #ffffff; }
+.reveal .slides section.statement.inverse h2 { color: $hafro-sky; }
+
+.reveal .big-number {
+  display: block;
+  font-family: $hafro-font-display;
+  font-size: 3.6em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: $hafro-blue;
+}
+
+.reveal .slides section.inverse .big-number { color: $hafro-sky; }
+
+// ---- Photo slides: ## Title {.photo background-image="..."} ---------------
+
+.reveal .slides section.photo {
+  height: 100%;
+}
+
+.reveal .slides section.photo > h2 {
+  position: absolute;
+  left: 0;
+  bottom: 0.9em;
+  max-width: 70%;
+  margin: 0;
+  padding: 0.35em 0.7em;
+  font-size: 1.1em;
+  color: #ffffff;
+  background: rgba(0, 59, 85, 0.82);
+  border-left: 8px solid $hafro-sky;
+  border-radius: 2px;
+}
+
+.reveal .slides section.photo .credit {
+  position: absolute;
+  right: 2.6em;
+  bottom: 0.6em;
+  font-size: 0.35em;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+// ---- Content helpers ------------------------------------------------------
+
+// Pale panel: ::: {.panel} ... :::
+.reveal .panel {
+  background: $hafro-mist;
+  border-radius: 10px;
+  padding: 0.7em 0.9em;
+  margin: 0.4em 0;
+}
+
+.reveal .panel .panel-title {
+  font-family: $hafro-font-display;
+  font-weight: 600;
+  font-size: 1.15em;
+  color: $hafro-deep;
+  margin-bottom: 0.3em;
+}
+
+.reveal .panel > :first-child { margin-top: 0; }
+.reveal .panel > :last-child { margin-bottom: 0; }
+
+.reveal .panel.accent {
+  background: $hafro-blue;
+  color: #ffffff;
+}
+
+.reveal .panel.accent .panel-title,
+.reveal .panel.accent strong { color: #ffffff; }
+
+.reveal .panel.accent ul > li::before { background: #ffffff; }
+
+// Inline text helpers
+.reveal .muted { color: $hafro-grey; }
+.reveal .accent { color: $hafro-blue; }
+.reveal .highlight {
+  background: linear-gradient(transparent 60%, rgba(232, 163, 61, 0.45) 60%);
+  padding: 0 0.1em;
+}
+.reveal .small { font-size: 0.7em; }
+.reveal .tiny { font-size: 0.5em; }
+
+// Columns get a comfortable gutter
+.reveal .columns {
+  display: flex;
+  gap: 1.2em;
+}
+
+.reveal .columns > .column {
+  flex-shrink: 1;
+}
+
+// Vertically centre column content: :::: {.columns .v-center}
+.reveal .columns.v-center {
+  align-items: center;
+}
+
+// ---- Figures and images ---------------------------------------------------
+
+.reveal img {
+  border-radius: 4px;
+}
+
+.reveal .slide-logo,
+.reveal .slides section.hafro-title img {
+  border-radius: 0;
+}
+
+.reveal figcaption,
+.reveal .figure-caption,
+.reveal .caption {
+  color: $hafro-grey;
+  font-size: 0.45em;
+  margin-top: 0.4em;
+  text-align: left;
+}
+
+// ---- Tables ---------------------------------------------------------------
+
+.reveal table {
+  font-size: 0.7em;
+  border-collapse: collapse;
+}
+
+.reveal table th {
+  color: $hafro-deep;
+  font-weight: 700;
+  border-bottom: 3px solid $hafro-blue !important;
+  text-align: left;
+}
+
+.reveal table td {
+  border-bottom: 1px solid $hafro-line !important;
+}
+
+.reveal table tbody tr:hover {
+  background: $hafro-mist;
+}
+
+// ---- Code -----------------------------------------------------------------
+
+.reveal pre {
+  box-shadow: none;
+  width: 100%;
+}
+
+.reveal div.sourceCode {
+  border: none;
+  border-left: 6px solid $hafro-blue;
+  border-radius: 6px;
+  background: $hafro-mist;
+}
+
+.reveal pre code {
+  padding: 0.6em 0.8em;
+  background: transparent;
+}
+
+.reveal code {
+  font-family: $font-family-monospace;
+  font-variant-ligatures: none;
+}
+
+.reveal p code,
+.reveal li code {
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  background: $hafro-mist;
+}
+
+// Code output
+.reveal .cell-output pre {
+  background: transparent;
+  border-left: 6px solid $hafro-line;
+}
+
+// ---- Callouts -------------------------------------------------------------
+
+.reveal .callout {
+  border-radius: 8px;
+  border-right: none;
+  border-top: none;
+  border-bottom: none;
+}
+
+.reveal .callout .callout-header {
+  background: transparent !important;
+}
+
+// ---- References -----------------------------------------------------------
+
+.reveal #refs,
+.reveal .references {
+  font-size: 0.6em;
+  line-height: 1.35;
+}
+
+.reveal #refs .csl-entry {
+  margin-bottom: 0.6em;
+}
+
+// ---- Fragments ------------------------------------------------------------
+
+// Dim earlier list items when using .fragment-dim
+.reveal .fragment.semi-fade-out.visible:not(.current-fragment) {
+  opacity: 0.35;
+}
