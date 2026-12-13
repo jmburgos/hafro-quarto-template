@@ -22,7 +22,12 @@ execute:
 ```{r}
 #| label: setup
 #| include: false
-source("_extensions/hafro/hafro.R")   # theme_hafro() and colour scales
+# theme_hafro() and colour scales. The extension is in _extensions/hafro/
+# (local copy) or _extensions/jmburgos/hafro/ (installed from GitHub).
+hafro_r <- list.files("_extensions", pattern = "^hafro\\.R$",
+                      recursive = TRUE, full.names = TRUE)
+if (length(hafro_r) == 0) stop("hafro.R not found: is _extensions/ next to this file?")
+source(hafro_r[1])
 if (requireNamespace("ragg", quietly = TRUE)) {
   knitr::opts_chunk$set(dev = "ragg_png")   # sharper text, uses system fonts
 }

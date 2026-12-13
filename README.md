@@ -77,6 +77,8 @@ hafro-quarto-template/
 
 When you create a talk with `quarto use template`, only `_extensions/`, the demo deck and `references.bib` are copied. The files listed in `.quartoignore` stay behind.
 
+**Where the extension ends up.** In this repository it is in `_extensions/hafro/`. When Quarto installs it from GitHub, it adds the account name, so in your talk's folder it is in `_extensions/jmburgos/hafro/`. The demo deck finds it in either place. Paths in these instructions use `_extensions/hafro/`; in a talk created from GitHub, read them as `_extensions/jmburgos/hafro/`.
+
 ## Requirements
 
 - **Quarto** 1.4 or later. Check with `quarto --version`.
@@ -115,7 +117,7 @@ cd path/to/existing/folder
 quarto add jmburgos/hafro-quarto-template
 ```
 
-This only installs `_extensions/hafro/`. Then set the format in your document:
+This only installs the extension, in `_extensions/jmburgos/hafro/`. Then set the format in your document:
 
 ```yaml
 format: hafro-revealjs
@@ -127,7 +129,7 @@ On GitHub, use **Code > Download ZIP**, unzip it, and copy the `_extensions` fol
 
 ### Updating a talk to a newer version of the template
 
-Each talk carries its own copy of the extension in `_extensions/hafro/`, so existing talks never change when the template is updated. To update a talk, run this in the talk's folder and answer yes when asked to overwrite:
+Each talk carries its own copy of the extension in `_extensions/`, so existing talks never change when the template is updated. To update a talk, run this in the talk's folder and answer yes when asked to overwrite:
 
 ```bash
 quarto add jmburgos/hafro-quarto-template
@@ -426,7 +428,9 @@ Markdown tables, `knitr::kable()` and `gt` tables all work. Numbers line up beca
 The first chunk of the demo deck loads the theme:
 
 ```r
-source("_extensions/hafro/hafro.R")
+hafro_r <- list.files("_extensions", pattern = "^hafro\\.R$",
+                      recursive = TRUE, full.names = TRUE)
+source(hafro_r[1])
 if (requireNamespace("ragg", quietly = TRUE)) {
   knitr::opts_chunk$set(dev = "ragg_png")
 }
@@ -521,8 +525,10 @@ Create `custom.scss` next to your talk, then:
 ```yaml
 format:
   hafro-revealjs:
-    theme: [default, _extensions/hafro/hafro.scss, custom.scss]
+    theme: [default, _extensions/jmburgos/hafro/hafro.scss, custom.scss]
 ```
+
+Use `_extensions/hafro/hafro.scss` instead if you copied the extension by hand.
 
 ### Logos
 
@@ -548,7 +554,7 @@ To use the Icelandic and English wordmark side by side, or a project logo, repla
 
 **Figures from R use the wrong font.** Install Barlow on your computer (see [Requirements](#requirements)), install the `ragg` package, and restart R.
 
-**`theme_hafro` not found.** The setup chunk that runs `source("_extensions/hafro/hafro.R")` is missing, or the talk is not in the same folder as `_extensions`.
+**`theme_hafro` not found, or "cannot open the connection" when sourcing `hafro.R`.** The setup chunk cannot find `hafro.R`. Talks created from GitHub have it in `_extensions/jmburgos/hafro/hafro.R`, not `_extensions/hafro/hafro.R`. Use the setup chunk from the demo deck (it searches `_extensions/` for the file), and check that the talk is in the same folder as `_extensions`.
 
 **Rendering is slow or the HTML file is large.** Embedding fonts, figures and logos makes the file larger (about 4 MB before figures). While drafting, set `embed-resources: false` under `format: hafro-revealjs:`. Switch it back before sharing.
 

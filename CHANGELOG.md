@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 (2026-12-13)
+
+- Fix: the demo deck could not find `hafro.R` in talks created with
+  `quarto use template jmburgos/hafro-quarto-template`, because Quarto installs
+  the extension in `_extensions/jmburgos/hafro/`. The setup chunk now searches
+  `_extensions/` for the file.
+- README: explain where the extension is installed, and the matching paths.
+
 ## 1.0.0 (2026-12-13)
 
 First public version.

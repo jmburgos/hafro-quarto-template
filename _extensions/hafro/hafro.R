@@ -1,7 +1,10 @@
 # hafro.R: ggplot2 theme and colour scales matching the Hafró slide template
 #
-# Usage in a deck (first chunk):
-#   source("_extensions/hafro/hafro.R")
+# Usage in a deck (first chunk). The extension is in _extensions/hafro/ when
+# copied by hand, or _extensions/jmburgos/hafro/ when installed from GitHub,
+# so search for the file:
+#   source(list.files("_extensions", "^hafro\\.R$", recursive = TRUE,
+#                     full.names = TRUE)[1])
 #
 # Provides
 #   theme_hafro()                       ggplot2 theme
